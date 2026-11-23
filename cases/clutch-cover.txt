@@ -1,0 +1,6 @@
+year: 2014
+model: CB500F
+symptoms: Oil is staining the clutch cover.
+mileage: unknown
+fault: clutch cover gasket
+photo: photos/cluch-cover.jpg

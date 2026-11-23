@@ -1,0 +1,61 @@
+{
+  "case_file": "cases/clutch-cover.txt",
+  "gold_fault_not_shown_to_model": "clutch cover gasket",
+  "steps": [
+    {
+      "step": 1,
+      "tool": "describe_image",
+      "arguments": {},
+      "result": {
+        "description": "The image shows a section of a motorcycle engine. The metallic surface appears slightly tarnished and has dark residues, particularly on the side of the cover near the top-right area. Bolts are present, and a few empty threaded holes are visible. No obvious cracks are visible. There is some wear indicated by discoloration. Pipes and wires are nearby, showing discoloration and possibly fluid staining."
+      }
+    },
+    {
+      "step": 1,
+      "tool": "search_repair_notes",
+      "arguments": {
+        "focus": "clutch cover"
+      },
+      "result": {
+        "query": "The image shows a section of a motorcycle engine. The metallic surface appears slightly tarnished and has dark residues, particularly on the side of the cover near the top-right area. Bolts are present, and a few empty threaded holes are visible. No obvious cracks are visible. There is some wear indicated by discoloration. Pipes and wires are nearby, showing discoloration and possibly fluid staining. Oil is staining the clutch cover. 2014 CB500F clutch cover",
+        "chunks": [
+          {
+            "id": "cc-01",
+            "part": "clutch cover",
+            "status": "possible",
+            "ride": "limited",
+            "text": "On the 2013-2018 CB500F, oil along the clutch cover seam is usually the gasket. Replace the clutch cover gasket. Confirm the bolt torque in the service manual.",
+            "source": "https://www.cbr500riders.com/threads/oil-leak.68530/",
+            "score": 0.617
+          },
+          {
+            "id": "wp-01",
+            "part": "water-pump weep hole",
+            "status": "possible",
+            "ride": "limited",
+            "text": "On the 2013-2018 CB500F, coolant at the weep hole with no drips can be watched. If it starts to drip, replace the mechanical seal.",
+            "source": "https://www.facebook.com/groups/1068988343123708/posts/7481112531911225/",
+            "score": 0.5256
+          },
+          {
+            "id": "sp-01",
+            "part": "shift pedal",
+            "status": "confirmed",
+            "ride": "do_not_ride",
+            "text": "On a 2018 CB500F, the shift pedal was bent at the mounting point and was hitting a stationary part of the bike, so it could not be used. A new gear-shift lever was fitted. Mark the clamp position on the gear shaft before removing the bolt. WD-40 freed the clamp that would not come off. The rubber sleeve comes off the old lever with WD-40 and a thin screwdriver. Prying the pedal on the bike can ruin the kickstand safety switch.",
+            "source": "https://www.cbr500riders.com/threads/cb500f-18-bent-shift-pedal.75845/",
+            "score": 0.4831
+          }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "tool": null,
+      "text": "Based on the description of the image and the symptoms provided, the most relevant cause for the oil staining on the clutch cover is likely related to the clutch cover gasket. Here is the diagnosis:\n\n### Causes\n1. **Clutch Cover Gasket Leak**\n   - **Likelihood:** Medium\n   - **Status:** Possible\n   - **Chunk ID:** cc-01\n   - **Details:** On the 2013-2018 CB500F, oil along the clutch cover seam is usually due to the gasket. It is recommended to replace the clutch cover gasket.\n\n### Repair Suggestion\n- Replace the clutch cover gasket.\n- Confirm the bolt torque in the service manual.\n\n### Ride Decision\n- **Ride Limit:** Limited\n\nThis diagnosis is based on the visible oil staining and the typical issues associated with the clutch cover gasket on this model."
+    }
+  ],
+  "final": {
+    "stopped": "model returned text instead of a tool"
+  }
+}

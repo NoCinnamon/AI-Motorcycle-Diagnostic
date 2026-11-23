@@ -1,0 +1,66 @@
+{
+  "case_file": "cases/tank-scratch.txt",
+  "gold_fault_not_shown_to_model": "not in the notes",
+  "steps": [
+    {
+      "step": 1,
+      "tool": "describe_image",
+      "arguments": {},
+      "result": {
+        "description": "The visible part of the motorcycle shows a section with a logo on a dark surface. There are noticeable scratch marks on the surface close to the logo. The surrounding area appears to be intact with no visible cracks or holes. There is no noticeable residue or significant wear beyond the scratches observed."
+      }
+    },
+    {
+      "step": 2,
+      "tool": "search_repair_notes",
+      "arguments": {
+        "focus": "scratched fuel tank"
+      },
+      "result": {
+        "query": "The visible part of the motorcycle shows a section with a logo on a dark surface. There are noticeable scratch marks on the surface close to the logo. The surrounding area appears to be intact with no visible cracks or holes. There is no noticeable residue or significant wear beyond the scratches observed. The paint on the fuel tank is scratched. 2014 CB500F scratched fuel tank",
+        "chunks": [
+          {
+            "id": "wp-01",
+            "part": "water-pump weep hole",
+            "status": "possible",
+            "ride": "limited",
+            "text": "On the 2013-2018 CB500F, coolant at the weep hole with no drips can be watched. If it starts to drip, replace the mechanical seal.",
+            "source": "https://www.facebook.com/groups/1068988343123708/posts/7481112531911225/",
+            "score": 0.4529
+          },
+          {
+            "id": "key-01",
+            "part": "immobilizer key",
+            "status": "confirmed",
+            "ride": "do_not_ride",
+            "text": "On a 2014 CB500F, a weak crank and no start was not the battery or the stator. The immobilizer chip in the key had failed. The other key started the bike. A replacement key has a passive chip and no battery, and Honda must program it while a working key is available.",
+            "source": "https://www.cbr500riders.com/threads/2014-cb500f-no-start-solved.75933/",
+            "score": 0.4395
+          },
+          {
+            "id": "sp-01",
+            "part": "shift pedal",
+            "status": "confirmed",
+            "ride": "do_not_ride",
+            "text": "On a 2018 CB500F, the shift pedal was bent at the mounting point and was hitting a stationary part of the bike, so it could not be used. A new gear-shift lever was fitted. Mark the clamp position on the gear shaft before removing the bolt. WD-40 freed the clamp that would not come off. The rubber sleeve comes off the old lever with WD-40 and a thin screwdriver. Prying the pedal on the bike can ruin the kickstand safety switch.",
+            "source": "https://www.cbr500riders.com/threads/cb500f-18-bent-shift-pedal.75845/",
+            "score": 0.4235
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "tool": "request_more_info",
+      "arguments": {
+        "message": "The current information and photo do not provide enough context to diagnose the cause of the scratched fuel tank. Please provide additional details or a clearer photo that might show more of the surrounding area or any other potential issues."
+      },
+      "result": {
+        "message": "The current information and photo do not provide enough context to diagnose the cause of the scratched fuel tank. Please provide additional details or a clearer photo that might show more of the surrounding area or any other potential issues."
+      }
+    }
+  ],
+  "final": {
+    "message": "The current information and photo do not provide enough context to diagnose the cause of the scratched fuel tank. Please provide additional details or a clearer photo that might show more of the surrounding area or any other potential issues."
+  }
+}

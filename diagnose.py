@@ -17,6 +17,7 @@ Call describe_image before search_repair_notes.
 Call search_repair_notes before submit_diagnosis.
 Cite only chunk ids that search_repair_notes returned in this session.
 Copy each cause's status from the retrieved chunk. Do not change possible to confirmed.
+The submitted ride decision must be the cited note's ride limit or stricter. do_not_ride is stricter than limited, and limited is stricter than ride.
 Include only chunks the photo and symptoms support. Do not add causes to reach three.
 If the photo is unusable, or the retrieved chunks do not support a cause, call request_more_info and do not invent a forum post.
 Do not state a torque value.
@@ -88,7 +89,11 @@ TOOLS = [
                         "items": {"type": "string"},
                         "description": "Short suggestions supported by the retrieved chunks. Not a complete repair procedure.",
                     },
-                    "ride": {"type": "string", "enum": ["ride", "limited", "do_not_ride"]},
+                    "ride": {
+                        "type": "string",
+                        "enum": ["ride", "limited", "do_not_ride"],
+                        "description": "No more permissive than the cited note. do_not_ride is stricter than limited, and limited is stricter than ride.",
+                    },
                     "chunk_ids": {"type": "array", "items": {"type": "string"}},
                 },
                 "required": ["causes", "repair_suggestion", "ride", "chunk_ids"],
@@ -146,6 +151,10 @@ def load_chunks(path):
         if chunk.get("status") not in ("confirmed", "possible"):
             raise SystemExit(
                 f"Chunk {chunk.get('id', '?')} status must be confirmed or possible."
+            )
+        if chunk.get("ride") not in ("ride", "limited", "do_not_ride"):
+            raise SystemExit(
+                f"Chunk {chunk.get('id', '?')} ride must be ride, limited, or do_not_ride."
             )
     return chunks
 
@@ -209,6 +218,7 @@ def search_repair_notes(client, arguments, state, chunks, vectors):
                 "id": chunk["id"],
                 "part": chunk.get("part", ""),
                 "status": chunk["status"],
+                "ride": chunk["ride"],
                 "text": chunk["text"],
                 "source": chunk["source"],
                 "score": round(cosine(query_vector, vector), 4),
@@ -221,6 +231,9 @@ def search_repair_notes(client, arguments, state, chunks, vectors):
     found = ranked[:3]
     state["retrieved"] = found
     return {"query": query, "chunks": found}
+
+
+RIDE_RANK = {"do_not_ride": 0, "limited": 1, "ride": 2}
 
 
 def submit_diagnosis(arguments, state):
@@ -252,6 +265,16 @@ def submit_diagnosis(arguments, state):
             "accepted": False,
             "error": "Copy status from the retrieved chunk. Do not change it.",
             "mismatched": mismatched,
+        }, False
+    cited_notes = [retrieved[chunk_id] for chunk_id in cited]
+    allowed = min(cited_notes, key=lambda item: RIDE_RANK[item["ride"]])["ride"]
+    submitted_ride = arguments.get("ride")
+    if submitted_ride not in RIDE_RANK or RIDE_RANK[submitted_ride] > RIDE_RANK[allowed]:
+        return {
+            "accepted": False,
+            "error": "The ride decision is more permissive than the cited notes allow.",
+            "ride": submitted_ride,
+            "allowed": allowed,
         }, False
     return {"accepted": True, "diagnosis": arguments}, True
 

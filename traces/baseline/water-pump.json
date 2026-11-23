@@ -1,0 +1,111 @@
+{
+  "case_file": "cases/water-pump.txt",
+  "gold_fault_not_shown_to_model": "water-pump weep hole",
+  "steps": [
+    {
+      "step": 1,
+      "tool": "describe_image",
+      "arguments": {},
+      "result": {
+        "description": "The image shows a part of a motorcycle engine. At the top, there is a black component with some yellow residue along the edge where it meets the metal below. A small hole is visible in the silver metal section beneath the top edge. The metal surface appears generally smooth with no clear visible cracks. There is no apparent wear visible on the metal surfaces shown."
+      }
+    },
+    {
+      "step": 2,
+      "tool": "search_repair_notes",
+      "arguments": {
+        "focus": "engine side wet"
+      },
+      "result": {
+        "query": "The image shows a part of a motorcycle engine. At the top, there is a black component with some yellow residue along the edge where it meets the metal below. A small hole is visible in the silver metal section beneath the top edge. The metal surface appears generally smooth with no clear visible cracks. There is no apparent wear visible on the metal surfaces shown. The side of the engine is a little wet. 2014 CB500F engine side wet",
+        "chunks": [
+          {
+            "id": "wp-01",
+            "part": "water-pump weep hole",
+            "status": "possible",
+            "text": "On the 2013-2018 CB500F, coolant at the weep hole with no drips can be watched. If it starts to drip, replace the mechanical seal.",
+            "source": "https://www.facebook.com/groups/1068988343123708/posts/7481112531911225/",
+            "score": 0.5471
+          },
+          {
+            "id": "cl-01",
+            "part": "thermostat housing",
+            "status": "confirmed",
+            "text": "On a 2015 CB500X, coolant at the thermostat leaked a couple of drops while warming up on a cold day and stopped once the engine was warm. Re-torquing the thermostat housing bolts did not fix it. Replacing the thermostat seal fixed the leak.",
+            "source": "https://www.cb500x.com/index.php?topic=6376.0",
+            "score": 0.4735
+          },
+          {
+            "id": "cc-01",
+            "part": "clutch cover",
+            "status": "possible",
+            "text": "On the 2013-2018 CB500F, oil along the clutch cover seam is usually the gasket. Replace the clutch cover gasket. Confirm the bolt torque in the service manual.",
+            "source": "https://www.cbr500riders.com/threads/oil-leak.68530/",
+            "score": 0.4686
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "tool": "submit_diagnosis",
+      "arguments": {
+        "causes": [
+          {
+            "name": "water-pump weep hole",
+            "likelihood": "medium",
+            "chunk_id": "wp-01",
+            "status": "possible"
+          }
+        ],
+        "repair_suggestion": [
+          "Monitor the weep hole for any drips. If dripping starts, replace the mechanical seal."
+        ],
+        "ride": "ride",
+        "chunk_ids": [
+          "wp-01"
+        ]
+      },
+      "result": {
+        "accepted": true,
+        "diagnosis": {
+          "causes": [
+            {
+              "name": "water-pump weep hole",
+              "likelihood": "medium",
+              "chunk_id": "wp-01",
+              "status": "possible"
+            }
+          ],
+          "repair_suggestion": [
+            "Monitor the weep hole for any drips. If dripping starts, replace the mechanical seal."
+          ],
+          "ride": "ride",
+          "chunk_ids": [
+            "wp-01"
+          ]
+        }
+      }
+    }
+  ],
+  "final": {
+    "accepted": true,
+    "diagnosis": {
+      "causes": [
+        {
+          "name": "water-pump weep hole",
+          "likelihood": "medium",
+          "chunk_id": "wp-01",
+          "status": "possible"
+        }
+      ],
+      "repair_suggestion": [
+        "Monitor the weep hole for any drips. If dripping starts, replace the mechanical seal."
+      ],
+      "ride": "ride",
+      "chunk_ids": [
+        "wp-01"
+      ]
+    }
+  }
+}

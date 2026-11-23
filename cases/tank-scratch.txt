@@ -1,0 +1,7 @@
+year: 2014
+model: CB500F
+symptoms: The paint on the fuel tank is scratched.
+mileage: unknown
+fault: not in the notes
+photo: photos/scraches-test.png
+source: https://www.facebook.com/groups/218023147041813/posts/1066183982225721/

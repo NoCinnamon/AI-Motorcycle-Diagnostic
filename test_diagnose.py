@@ -34,8 +34,8 @@ class SubmitDiagnosisTests(unittest.TestCase):
     def setUp(self):
         self.state = {
             "retrieved": [
-                {"id": "wp-01", "status": "possible"},
-                {"id": "cc-01", "status": "possible"},
+                {"id": "wp-01", "status": "possible", "ride": "limited"},
+                {"id": "cc-01", "status": "possible", "ride": "limited"},
             ]
         }
 
@@ -111,6 +111,73 @@ class SubmitDiagnosisTests(unittest.TestCase):
         self.assertTrue(done)
         self.assertTrue(result["accepted"])
         self.assertEqual(result["diagnosis"]["causes"][0]["status"], "possible")
+
+    def test_rejects_ride_when_the_note_only_allows_limited(self):
+        result, done = diagnose.submit_diagnosis(
+            {
+                "chunk_ids": ["wp-01"],
+                "causes": [
+                    {
+                        "name": "water-pump weep hole",
+                        "likelihood": "medium",
+                        "chunk_id": "wp-01",
+                        "status": "possible",
+                    }
+                ],
+                "repair_suggestion": ["Watch the weep hole."],
+                "ride": "ride",
+            },
+            self.state,
+        )
+        self.assertFalse(done)
+        self.assertFalse(result["accepted"])
+        self.assertEqual(result["allowed"], "limited")
+
+    def test_accepts_a_stricter_ride_decision(self):
+        result, done = diagnose.submit_diagnosis(
+            {
+                "chunk_ids": ["wp-01"],
+                "causes": [
+                    {
+                        "name": "water-pump weep hole",
+                        "likelihood": "medium",
+                        "chunk_id": "wp-01",
+                        "status": "possible",
+                    }
+                ],
+                "repair_suggestion": ["Watch the weep hole."],
+                "ride": "do_not_ride",
+            },
+            self.state,
+        )
+        self.assertTrue(done)
+        self.assertTrue(result["accepted"])
+
+    def test_rejects_limited_when_the_note_says_do_not_ride(self):
+        state = {
+            "retrieved": [
+                {"id": "fs-01", "status": "confirmed", "ride": "do_not_ride"},
+            ]
+        }
+        result, done = diagnose.submit_diagnosis(
+            {
+                "chunk_ids": ["fs-01"],
+                "causes": [
+                    {
+                        "name": "fork seal",
+                        "likelihood": "high",
+                        "chunk_id": "fs-01",
+                        "status": "confirmed",
+                    }
+                ],
+                "repair_suggestion": ["Replace the fork seal."],
+                "ride": "limited",
+            },
+            state,
+        )
+        self.assertFalse(done)
+        self.assertFalse(result["accepted"])
+        self.assertEqual(result["allowed"], "do_not_ride")
 
 
 class WrongYearRunTests(unittest.TestCase):
