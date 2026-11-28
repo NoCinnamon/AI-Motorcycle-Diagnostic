@@ -1,0 +1,117 @@
+{
+  "case_file": "cases/interactive.txt",
+  "gold_fault_not_shown_to_model": null,
+  "steps": [
+    {
+      "step": 1,
+      "tool": "describe_image",
+      "arguments": {},
+      "result": {
+        "description": "The image shows a motorcycle part, likely a cover on the side of the engine. It is black with a smooth finish, held in place by several bolts evenly spaced around its circumference. There is a visible logo or text marking on the surface. The area around the bolts appears clean, with no significant residue buildup. There are no apparent cracks or holes visible on the cover. The surrounding frame and parts are black and red, with a slight amount of dirt or dust on the upper section. The surface of the cover looks smooth with little signs of wear."
+      }
+    },
+    {
+      "step": 2,
+      "tool": "search_repair_notes",
+      "arguments": {
+        "focus": "clutch cover"
+      },
+      "result": {
+        "query": "The image shows a motorcycle part, likely a cover on the side of the engine. It is black with a smooth finish, held in place by several bolts evenly spaced around its circumference. There is a visible logo or text marking on the surface. The area around the bolts appears clean, with no significant residue buildup. There are no apparent cracks or holes visible on the cover. The surrounding frame and parts are black and red, with a slight amount of dirt or dust on the upper section. The surface of the cover looks smooth with little signs of wear. cluch cover leaks oil 2013 cb-500 clutch cover",
+        "chunks": [
+          {
+            "id": "cc-01",
+            "part": "clutch cover",
+            "status": "possible",
+            "ride": "limited",
+            "text": "On the 2013-2018 CB500F, oil along the clutch cover seam is usually the gasket. Replace the clutch cover gasket. Confirm the bolt torque in the service manual.",
+            "source": "https://www.cbr500riders.com/threads/oil-leak.68530/",
+            "score": 0.6155
+          },
+          {
+            "id": "sp-01",
+            "part": "shift pedal",
+            "status": "confirmed",
+            "ride": "do_not_ride",
+            "text": "On a 2018 CB500F, the shift pedal was bent at the mounting point and was hitting a stationary part of the bike, so it could not be used. A new gear-shift lever was fitted. Mark the clamp position on the gear shaft before removing the bolt. WD-40 freed the clamp that would not come off. The rubber sleeve comes off the old lever with WD-40 and a thin screwdriver. Prying the pedal on the bike can ruin the kickstand safety switch.",
+            "source": "https://www.cbr500riders.com/threads/cb500f-18-bent-shift-pedal.75845/",
+            "score": 0.4939
+          },
+          {
+            "id": "wp-01",
+            "part": "water-pump weep hole",
+            "status": "possible",
+            "ride": "limited",
+            "text": "On the 2013-2018 CB500F, coolant at the weep hole with no drips can be watched. If it starts to drip, replace the mechanical seal.",
+            "source": "https://www.facebook.com/groups/1068988343123708/posts/7481112531911225/",
+            "score": 0.4897
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "tool": "submit_diagnosis",
+      "arguments": {
+        "causes": [
+          {
+            "name": "Clutch Cover Gasket Issue",
+            "likelihood": "high",
+            "chunk_id": "cc-01",
+            "status": "possible"
+          }
+        ],
+        "repair_suggestion": [
+          "Replace the clutch cover gasket.",
+          "Confirm the bolt torque in the service manual."
+        ],
+        "ride": "limited",
+        "chunk_ids": [
+          "cc-01"
+        ]
+      },
+      "result": {
+        "accepted": true,
+        "diagnosis": {
+          "causes": [
+            {
+              "name": "Clutch Cover Gasket Issue",
+              "likelihood": "high",
+              "chunk_id": "cc-01",
+              "status": "possible"
+            }
+          ],
+          "repair_suggestion": [
+            "Replace the clutch cover gasket.",
+            "Confirm the bolt torque in the service manual."
+          ],
+          "ride": "limited",
+          "chunk_ids": [
+            "cc-01"
+          ]
+        }
+      }
+    }
+  ],
+  "final": {
+    "accepted": true,
+    "diagnosis": {
+      "causes": [
+        {
+          "name": "Clutch Cover Gasket Issue",
+          "likelihood": "high",
+          "chunk_id": "cc-01",
+          "status": "possible"
+        }
+      ],
+      "repair_suggestion": [
+        "Replace the clutch cover gasket.",
+        "Confirm the bolt torque in the service manual."
+      ],
+      "ride": "limited",
+      "chunk_ids": [
+        "cc-01"
+      ]
+    }
+  }
+}

@@ -349,8 +349,16 @@ def run(case_path):
             trace["steps"].append(
                 {"step": step_number, "tool": None, "text": message.content}
             )
-            trace["final"] = {"stopped": "model returned text instead of a tool"}
-            break
+            messages.append(
+                {
+                    "role": "user",
+                    "content": (
+                        "Do not reply with text. "
+                        "Call submit_diagnosis or request_more_info."
+                    ),
+                }
+            )
+            continue
 
         finished = False
         for call in message.tool_calls:
@@ -396,8 +404,47 @@ def run(case_path):
     write_trace(case_path, trace)
 
 
+def ask_for_case():
+    print("Enter the bike and the problem.")
+    year = input("Year: ").strip()
+    model = input("Model: ").strip()
+    symptoms = input("Symptoms: ").strip()
+    mileage = input("Mileage: ").strip() or "unknown"
+    photo_name = input("Photo file name: ").strip()
+    photo = f"photos/{Path(photo_name).name}" if photo_name else ""
+    missing = [
+        name
+        for name, value in (
+            ("year", year),
+            ("model", model),
+            ("symptoms", symptoms),
+            ("photo file name", photo_name),
+        )
+        if not value
+    ]
+    if missing:
+        raise SystemExit(f"Missing: {', '.join(missing)}")
+    case_path = ROOT / "cases" / "interactive.txt"
+    case_path.write_text(
+        "\n".join(
+            (
+                f"year: {year}",
+                f"model: {model}",
+                f"symptoms: {symptoms}",
+                f"mileage: {mileage}",
+                f"photo: {photo}",
+            )
+        )
+        + "\n"
+    )
+    return case_path
+
+
 if __name__ == "__main__":
-    chosen = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "cases" / "water-pump.txt"
-    if not chosen.is_absolute():
-        chosen = ROOT / chosen
+    if len(sys.argv) > 1 and sys.argv[1] == "ask":
+        chosen = ask_for_case()
+    else:
+        chosen = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "cases" / "water-pump.txt"
+        if not chosen.is_absolute():
+            chosen = ROOT / chosen
     run(chosen)

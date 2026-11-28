@@ -1,0 +1,5 @@
+year: 2013
+model: cb-500
+symptoms: cluch cover leaks oil
+mileage: /
+photo: photos/cluch-cover-test.png
