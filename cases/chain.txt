@@ -1,0 +1,6 @@
+year: 2016
+model: cb500
+symptoms: the chain skip and fall off on me
+mileage: 8000
+fault: chain jumps at the front sprocket
+photo: photos/chain-test2.png

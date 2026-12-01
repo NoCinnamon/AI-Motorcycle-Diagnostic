@@ -1,5 +1,5 @@
-year: 2013
-model: cb-500
-symptoms: cluch cover leaks oil
-mileage: /
-photo: photos/cluch-cover-test.png
+year: 2014
+model: cb500
+symptoms: looks like coolent leak
+mileage: 4000
+photo: photos/coolent-leak-test.png

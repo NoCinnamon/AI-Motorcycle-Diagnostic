@@ -1,0 +1,6 @@
+year: 2014
+model: cb500
+symptoms: looks like coolent leak
+mileage: 4000
+fault: thermostat housing coolant leak
+photo: photos/coolent-leak-test.png

@@ -1,0 +1,114 @@
+{
+  "case_file": "cases/fuse.txt",
+  "gold_fault_not_shown_to_model": "not in the notes",
+  "steps": [
+    {
+      "step": 1,
+      "tool": "describe_image",
+      "arguments": {},
+      "result": {
+        "description": "The image shows a motorcycle component featuring electrical connectors and wiring. The wires are sheathed in black plastic with electrical tape applied in certain areas. A connector with a red locking clip and another black connector with a fuse installed are visible. There is some dirt or dust covering parts of the components, but no obvious cracks or significant wear are visible. The components do not show any visible residue or holes."
+      }
+    },
+    {
+      "step": 1,
+      "tool": "search_repair_notes",
+      "arguments": {
+        "focus": "fuse blown"
+      },
+      "result": {
+        "query": "The image shows a motorcycle component featuring electrical connectors and wiring. The wires are sheathed in black plastic with electrical tape applied in certain areas. A connector with a red locking clip and another black connector with a fuse installed are visible. There is some dirt or dust covering parts of the components, but no obvious cracks or significant wear are visible. The components do not show any visible residue or holes. The fuse looks blown and the bike will not start. 2014 CB500F fuse blown",
+        "chunks": [
+          {
+            "id": "mr-01",
+            "part": "main relay",
+            "status": "confirmed",
+            "ride": "do_not_ride",
+            "text": "On a 2015 CB500F, the starter cranked but there was no ignition. Replacing the battery did not fix it. Injector voltage codes can also indicate a failed main relay. Replacing the main relay made it work.",
+            "source": "https://www.cbr500riders.com/threads/main-relay-replacement-what-if-you-need-that-relay-now.73866/",
+            "score": 0.5117
+          },
+          {
+            "id": "key-01",
+            "part": "immobilizer key",
+            "status": "confirmed",
+            "ride": "do_not_ride",
+            "text": "On a 2014 CB500F, a weak crank and no start was not the battery or the stator. The immobilizer chip in the key had failed. The other key started the bike. A replacement key has a passive chip and no battery, and Honda must program it while a working key is available.",
+            "source": "https://www.cbr500riders.com/threads/2014-cb500f-no-start-solved.75933/",
+            "score": 0.4984
+          },
+          {
+            "id": "wp-01",
+            "part": "water-pump weep hole",
+            "status": "possible",
+            "ride": "limited",
+            "text": "On the 2013-2018 CB500F, coolant at the weep hole with no drips can be watched. If it starts to drip, replace the mechanical seal.",
+            "source": "https://www.facebook.com/groups/1068988343123708/posts/7481112531911225/",
+            "score": 0.4537
+          }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "tool": "submit_diagnosis",
+      "arguments": {
+        "causes": [
+          {
+            "name": "Main Relay",
+            "likelihood": "high",
+            "chunk_id": "mr-01",
+            "status": "confirmed"
+          }
+        ],
+        "repair_suggestion": [
+          "Replace the main relay."
+        ],
+        "ride": "do_not_ride",
+        "chunk_ids": [
+          "mr-01"
+        ]
+      },
+      "result": {
+        "accepted": true,
+        "diagnosis": {
+          "causes": [
+            {
+              "name": "Main Relay",
+              "likelihood": "high",
+              "chunk_id": "mr-01",
+              "status": "confirmed"
+            }
+          ],
+          "repair_suggestion": [
+            "Replace the main relay."
+          ],
+          "ride": "do_not_ride",
+          "chunk_ids": [
+            "mr-01"
+          ]
+        }
+      }
+    }
+  ],
+  "final": {
+    "accepted": true,
+    "diagnosis": {
+      "causes": [
+        {
+          "name": "Main Relay",
+          "likelihood": "high",
+          "chunk_id": "mr-01",
+          "status": "confirmed"
+        }
+      ],
+      "repair_suggestion": [
+        "Replace the main relay."
+      ],
+      "ride": "do_not_ride",
+      "chunk_ids": [
+        "mr-01"
+      ]
+    }
+  }
+}

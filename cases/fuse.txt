@@ -1,0 +1,6 @@
+year: 2014
+model: CB500F
+symptoms: The fuse looks blown and the bike will not start.
+mileage: unknown
+fault: not in the notes
+photo: photos/fuse-test.png

@@ -1,0 +1,120 @@
+{
+  "case_file": "cases/chain.txt",
+  "gold_fault_not_shown_to_model": "chain jumps at the front sprocket",
+  "steps": [
+    {
+      "step": 1,
+      "tool": "describe_image",
+      "arguments": {},
+      "result": {
+        "description": "The image shows a sprocket and chain on a motorcycle. \n\n- **Location**: The sprocket is centrally located with the chain wrapped around it.\n- **Residue**: There is a layer of grease or dirt visible on the sprocket surface and chain links.\n- **Wear**: The teeth of the sprocket appear to have some wear on the edges.\n- **Cracks**: No visible cracks are evident on the sprocket or chain.\n- **Holes**: There’s a large central hole in the sprocket for a bolt or screw, which is present and has a blue mark on it.\n\nThe surrounding area also shows some residue and grime buildup."
+      }
+    },
+    {
+      "step": 2,
+      "tool": "search_repair_notes",
+      "arguments": {
+        "focus": "sprocket and chain wear"
+      },
+      "result": {
+        "query": "The image shows a sprocket and chain on a motorcycle. \n\n- **Location**: The sprocket is centrally located with the chain wrapped around it.\n- **Residue**: There is a layer of grease or dirt visible on the sprocket surface and chain links.\n- **Wear**: The teeth of the sprocket appear to have some wear on the edges.\n- **Cracks**: No visible cracks are evident on the sprocket or chain.\n- **Holes**: There’s a large central hole in the sprocket for a bolt or screw, which is present and has a blue mark on it.\n\nThe surrounding area also shows some residue and grime buildup. the chain skip and fall off on me 2016 cb500 sprocket and chain wear",
+        "chunks": [
+          {
+            "id": "ch-01",
+            "part": "chain and sprockets",
+            "status": "confirmed",
+            "ride": "do_not_ride",
+            "text": "On a 2014 CB500F, replace the chain if it jumps at the front sprocket or the master link binds. The chain used here had 112 links. If the sprocket teeth are hooked, replace both sprockets with the chain. If a new chain fits the sprockets evenly, the sprockets can be kept.",
+            "source": "https://www.cbr500riders.com/threads/chain-issue.74148/",
+            "score": 0.552
+          },
+          {
+            "id": "cc-01",
+            "part": "clutch cover",
+            "status": "possible",
+            "ride": "limited",
+            "text": "On the 2013-2018 CB500F, oil along the clutch cover seam is usually the gasket. Replace the clutch cover gasket. Confirm the bolt torque in the service manual.",
+            "source": "https://www.cbr500riders.com/threads/oil-leak.68530/",
+            "score": 0.3905
+          },
+          {
+            "id": "wp-01",
+            "part": "water-pump weep hole",
+            "status": "possible",
+            "ride": "limited",
+            "text": "On the 2013-2018 CB500F, coolant at the weep hole with no drips can be watched. If it starts to drip, replace the mechanical seal.",
+            "source": "https://www.facebook.com/groups/1068988343123708/posts/7481112531911225/",
+            "score": 0.3828
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "tool": "submit_diagnosis",
+      "arguments": {
+        "causes": [
+          {
+            "name": "chain and sprockets",
+            "likelihood": "high",
+            "chunk_id": "ch-01",
+            "status": "confirmed"
+          }
+        ],
+        "repair_suggestion": [
+          "Replace the chain if it jumps at the front sprocket or the master link binds.",
+          "If the sprocket teeth are hooked, replace both sprockets with the chain.",
+          "If a new chain fits the sprockets evenly, the sprockets can be kept."
+        ],
+        "ride": "do_not_ride",
+        "chunk_ids": [
+          "ch-01"
+        ]
+      },
+      "result": {
+        "accepted": true,
+        "diagnosis": {
+          "causes": [
+            {
+              "name": "chain and sprockets",
+              "likelihood": "high",
+              "chunk_id": "ch-01",
+              "status": "confirmed"
+            }
+          ],
+          "repair_suggestion": [
+            "Replace the chain if it jumps at the front sprocket or the master link binds.",
+            "If the sprocket teeth are hooked, replace both sprockets with the chain.",
+            "If a new chain fits the sprockets evenly, the sprockets can be kept."
+          ],
+          "ride": "do_not_ride",
+          "chunk_ids": [
+            "ch-01"
+          ]
+        }
+      }
+    }
+  ],
+  "final": {
+    "accepted": true,
+    "diagnosis": {
+      "causes": [
+        {
+          "name": "chain and sprockets",
+          "likelihood": "high",
+          "chunk_id": "ch-01",
+          "status": "confirmed"
+        }
+      ],
+      "repair_suggestion": [
+        "Replace the chain if it jumps at the front sprocket or the master link binds.",
+        "If the sprocket teeth are hooked, replace both sprockets with the chain.",
+        "If a new chain fits the sprockets evenly, the sprockets can be kept."
+      ],
+      "ride": "do_not_ride",
+      "chunk_ids": [
+        "ch-01"
+      ]
+    }
+  }
+}
